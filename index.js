@@ -1,4 +1,4 @@
-const { Client, LocalAuth } = require('whatsapp-web.js');
+const { Client, LocalAuth } = require('whatsapp-web-js');
 const qrcode = require('qrcode-terminal');
 const fs = require('fs');
 const path = require('path');
@@ -89,7 +89,6 @@ const client = new Client({
     }
 });
 
-// Event: Emit QR Code ke terminal (hanya jika belum ada sesi tersimpan)
 client.on('qr', (qr) => {
     console.log('\n======================================================');
     console.log('📱 ACTION REQUIRED: SCAN QR CODE DI BAWAH INI');
@@ -98,17 +97,14 @@ client.on('qr', (qr) => {
     console.log('\nPetunjuk: Buka WhatsApp > Linked Devices > Link a Device > Arahkan kamera ke layar ini.\n');
 });
 
-// Event: Menginformasikan saat proses autentikasi berhasil
 client.on('authenticated', () => {
     console.log('✅ Autentikasi berhasil! Sesi tersimpan dengan aman.');
 });
 
-// Event: Menginformasikan jika autentikasi gagal (biasanya karena sesi corrupt)
 client.on('auth_failure', msg => {
     console.error('❌ Gagal mengautentikasi bot:', msg);
 });
 
-// Event: Bot sudah menyala penuh dan siap digunakan
 client.on('ready', () => {
     console.log('\n======================================================');
     console.log('🤖 AGORA BOT ONLINE & SIAP DIGUNAKAN!');
@@ -126,19 +122,16 @@ client.on('disconnected', (reason) => {
     }
 });
 
-// Event: Mendengarkan pesan dari pengguna
 client.on('message', async msg => {
     const sender = msg.from;
     const body = (msg.body || '').trim();
 
-    // Fitur ping untuk mengecek responsivitas bot
     if (body === '!ping') {
         console.log(`[${new Date().toLocaleTimeString()}] Menerima perintah !ping dari ${sender}`);
         msg.reply('pong! 🏓 Sistem AGORA berjalan dengan baik. Silakan kirimkan foto struk Anda.');
         return;
     }
 
-    // Fitur: Menangani pesan berupa media (gambar struk)
     if (msg.hasMedia) {
         console.log(`\n[${new Date().toLocaleTimeString()}] Menerima pesan berisi media dari ${sender}`);
 
@@ -191,5 +184,4 @@ client.on('message', async msg => {
     }
 });
 
-// Memulai proses inisialisasi
 client.initialize();
