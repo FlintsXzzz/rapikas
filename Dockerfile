@@ -1,4 +1,4 @@
-FROM node:22-slim
+FROM node:26-slim
 
 WORKDIR /app
 
@@ -10,7 +10,6 @@ RUN apt-get update && apt-get install -y \
     chromium \
     libnspr4 \
     libnss3 \
-    libgconf-2-4 \
     libatk1.0-0 \
     libpango-1.0-0 \
     libpangoft2-1.0-0 \
