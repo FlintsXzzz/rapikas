@@ -1011,9 +1011,10 @@ def _parse_money_token(token: str) -> float | None:
 
 
 # "2 kopi @15000" / "kopi 2 x 15000" / "listrik 500rb" (quantity defaults to 1)
-_TEXT_QTY_FIRST = re.compile(r"^(\d+)\s*(?:x|pcs|unit)?\s+(.+?)\s*(?:x|@|\*)\s*(\S+)$", re.IGNORECASE)
-_TEXT_QTY_MIDDLE = re.compile(r"^(.+?)\s+(\d+)\s*(?:x|@|\*)\s*(\S+)$", re.IGNORECASE)
-_TEXT_NAME_AMOUNT = re.compile(r"^(.+?)\s+(\S+)$")
+# Bounded patterns to avoid polynomial backtracking on crafted input (CodeQL py/polynomial-redos).
+_TEXT_QTY_FIRST = re.compile(r"^(\d{1,6})\s{0,5}(?:x|pcs|unit)?\s{1,5}(.{1,80}?)\s{1,5}(?:x|@|\*)\s{0,5}(\S{1,40})$", re.IGNORECASE)
+_TEXT_QTY_MIDDLE = re.compile(r"^(.{1,80}?)\s{1,5}(\d{1,6})\s{0,5}(?:x|@|\*)\s{0,5}(\S{1,40})$", re.IGNORECASE)
+_TEXT_NAME_AMOUNT = re.compile(r"^(.{1,80}?)\s{1,5}(\S{1,40})$")
 _TEXT_CATEGORY_HINTS = (
     ("Food", ("kopi", "makan", "nasi", "minum", "susu", "roti")),
     ("Utilities", ("listrik", "air", "pulsa", "kuota", "internet")),
